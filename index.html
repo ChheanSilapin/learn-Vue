@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- import vue -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div id = "app">
+        <div style="position: absolute; top: 100px; right: 20px; background-color: #f0f0f0; padding: 10px; border-radius: 5px;">
+            Cart {{cart}}
+        </div>
+        <div class="card" >
+            <h1>Product: {{ product }}</h1>
+            <p>{{ description }}</p>
+            <img :src="image" alt="Coca-Cola">
+            <a :href="url" target="_blank">Visit Coca-Cola Website</a>
+            <p v-if="inventory > 10">In stock</p>
+            <p v-else-if="inventory >=10">Amount Sold out!</p>
+            <p v-else>Out of stock</p>
+            <p v-if="onSale">On Sale!</p>
+            <ul>
+                <label for="details">Details:</label>
+                <li v-for="detail in details">{{ detail }}</li>
+            </ul>
+            <ul>
+                <label for="variant">Variant:</label>
+                <li 
+                v-for="variant in variant" 
+                :key="variant.id" 
+                @mouseover="updateImage(variant.image)"
+                class="type-clicle"
+                :style="{ backgroundColor: variant.name === 'Classic' ? 'red' : variant.name === 'Zero Sugar' ? 'darkred' : 'white' }">
+            </li>
+            </ul>
+            <ul>
+                <label for="size">Size:</label>
+                <li v-for="(size, index) in size" :key="index">{{ size }}</li>
+            </ul>
+            <div style="display: flex; gap: 10px; margin-top: 1rem;">
+                <button v-on:click="addToCart" :disabled="!inStock">Add to Cart</button>
+            <button v-on:click="removeFromCart">Remove from Cart</button>
+            </div>
+            
+        </div>
+        
+        
+        
+    </div>
+    <script src="main.js"></script>
+    <script> 
+    const mountedApp = app.mount('#app')
+    </script>
+</body>
+</html>
